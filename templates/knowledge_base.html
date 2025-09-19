@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}API Authentication - KnowledgeBase{% endblock %}
+
+{% block breadcrumb_items %}
+<li>
+    <a href="#" class="link link-hover">API Documentation</a>
+</li>
+<li class="text-base-content">Authentication</li>
+{% endblock breadcrumb_items %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-6  ">
+    <!-- Breadcrumb -->
+    {% comment %} {% include 'components/breadcrumb.html' %} {% endcomment %}
+    
+ <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Featured Articles Section -->
+            <section class="w-full lg:w-1/2">
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 pb-3 border-b border-gray-200 flex items-center">
+                        <span class="material-symbols-outlined text-primary mr-2">star</span>
+                        Featured Articles
+                    </h2>
+                    
+                    <div class="space-y-5">
+                        <!-- Article 1 -->
+                        <div class="article-card bg-base-100 p-4 rounded-lg border border-gray-100 hover:border-primary/20 cursor-pointer">
+                            <h3 class="font-semibold text-lg text-gray-800 mb-2">Integrating WordPress with Your Website</h3>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <span class="material-symbols-outlined text-sm mr-1">calendar_today</span>
+                                <span class="mr-3">25 Feb, 2013</span>
+                                <span class="material-symbols-outlined text-sm mr-1">folder</span>
+                                <span class="text-primary">Server & Database</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Article 2 -->
+                        <div class="article-card bg-base-100 p-4 rounded-lg border border-gray-100 hover:border-primary/20 cursor-pointer">
+                            <h3 class="font-semibold text-lg text-gray-800 mb-2">WordPress Site Maintenance</h3>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <span class="material-symbols-outlined text-sm mr-1">calendar_today</span>
+                                <span class="mr-3">24 Feb, 2013</span>
+                                <span class="material-symbols-outlined text-sm mr-1">folder</span>
+                                <span class="text-primary">Website Dev</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Article 3 -->
+                        <div class="article-card bg-base-100 p-4 rounded-lg border border-gray-100 hover:border-primary/20 cursor-pointer">
+                            <h3 class="font-semibold text-lg text-gray-800 mb-2">Meta Tags in WordPress</h3>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <span class="material-symbols-outlined text-sm mr-1">calendar_today</span>
+                                <span class="mr-3">23 Feb, 2013</span>
+                                <span class="material-symbols-outlined text-sm mr-1">folder</span>
+                                <span class="text-primary">Website Dev</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Article 4 -->
+                        <div class="article-card bg-base-100 p-4 rounded-lg border border-gray-100 hover:border-primary/20 cursor-pointer">
+                            <h3 class="font-semibold text-lg text-gray-800 mb-2">WordPress in Your Language</h3>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <span class="material-symbols-outlined text-sm mr-1">calendar_today</span>
+                                <span class="mr-3">22 Feb, 2013</span>
+                                <span class="material-symbols-outlined text-sm mr-1">folder</span>
+                                <span class="text-primary">Advanced Techniques</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Article 5 -->
+                        <div class="article-card bg-base-100 p-4 rounded-lg border border-gray-100 hover:border-primary/20 cursor-pointer">
+                            <h3 class="font-semibold text-lg text-gray-800 mb-2">Know Your Sources</h3>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <span class="material-symbols-outlined text-sm mr-1">calendar_today</span>
+                                <span class="mr-3">22 Feb, 2013</span>
+                                <span class="material-symbols-outlined text-sm mr-1">folder</span>
+                                <span class="text-primary">Website Dev</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Article 6 -->
+                        <div class="article-card bg-base-100 p-4 rounded-lg border border-gray-100 hover:border-primary/20 cursor-pointer">
+                            <h3 class="font-semibold text-lg text-gray-800 mb-2">Validating a Website</h3>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <span class="material-symbols-outlined text-sm mr-1">calendar_today</span>
+                                <span class="mr-3">21 Feb, 2013</span>
+                                <span class="material-symbols-outlined text-sm mr-1">folder</span>
+                                <span class="text-primary">Website Dev</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Latest Articles Section -->
+            <section class="w-full lg:w-1/2">
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 pb-3 border-b border-gray-200 flex items-center">
+                        <span class="material-symbols-outlined text-primary mr-2">schedule</span>
+                        Latest Articles
+                    </h2>
+                    
+                    <div class="space-y-5">
+                        <!-- Article 1 -->
+                        <div class="article-card bg-base-100 p-4 rounded-lg border border-gray-100 hover:border-primary/20 cursor-pointer">
+                            <h3 class="font-semibold text-lg text-gray-800 mb-2">Integrating WordPress with Your Website</h3>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <span class="material-symbols-outlined text-sm mr-1">calendar_today</span>
+                                <span class="mr-3">25 Feb, 2013</span>
+                                <span class="material-symbols-outlined text-sm mr-1">folder</span>
+                                <span class="text-primary">Server & Database</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Article 2 -->
+                        <div class="article-card bg-base-100 p-4 rounded-lg border border-gray-100 hover:border-primary/20 cursor-pointer">
+                            <h3 class="font-semibold text-lg text-gray-800 mb-2">Using Javascript</h3>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <span class="material-symbols-outlined text-sm mr-1">calendar_today</span>
+                                <span class="mr-3">25 Feb, 2013</span>
+                                <span class="material-symbols-outlined text-sm mr-1">folder</span>
+                                <span class="text-primary">Advanced Techniques</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Article 3 -->
+                        <div class="article-card bg-base-100 p-4 rounded-lg border border-gray-100 hover:border-primary/20 cursor-pointer">
+                            <h3 class="font-semibold text-lg text-gray-800 mb-2">Using Images</h3>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <span class="material-symbols-outlined text-sm mr-1">calendar_today</span>
+                                <span class="mr-3">25 Feb, 2013</span>
+                                <span class="material-symbols-outlined text-sm mr-1">folder</span>
+                                <span class="text-primary">Designing in WordPress</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Article 4 -->
+                        <div class="article-card bg-base-100 p-4 rounded-lg border border-gray-100 hover:border-primary/20 cursor-pointer">
+                            <h3 class="font-semibold text-lg text-gray-800 mb-2">Using Video</h3>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <span class="material-symbols-outlined text-sm mr-1">calendar_today</span>
+                                <span class="mr-3">24 Feb, 2013</span>
+                                <span class="material-symbols-outlined text-sm mr-1">folder</span>
+                                <span class="text-primary">WordPress Plugins</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Article 5 -->
+                        <div class="article-card bg-base-100 p-4 rounded-lg border border-gray-100 hover:border-primary/20 cursor-pointer">
+                            <h3 class="font-semibold text-lg text-gray-800 mb-2">WordPress Site Maintenance</h3>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <span class="material-symbols-outlined text-sm mr-1">calendar_today</span>
+                                <span class="mr-3">24 Feb, 2013</span>
+                                <span class="material-symbols-outlined text-sm mr-1">folder</span>
+                                <span class="text-primary">Website Dev</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Article 6 -->
+                        <div class="article-card bg-base-100 p-4 rounded-lg border border-gray-100 hover:border-primary/20 cursor-pointer">
+                            <h3 class="font-semibold text-lg text-gray-800 mb-2">WordPress CSS Information and Techniques</h3>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <span class="material-symbols-outlined text-sm mr-1">calendar_today</span>
+                                <span class="mr-3">24 Feb, 2013</span>
+                                <span class="material-symbols-outlined text-sm mr-1">folder</span>
+                                <span class="text-primary">Theme Development</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+
+    <!-- Footer -->
+    <footer class="text-center py-8 text-sm text-base-content/60">
+        <p>&copy; 2023 KnowledgeBase Inc. All rights reserved.</p>
+    </footer>
+</div>
+
+<script>
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        // Show toast notification
+        const toast = document.createElement('div');
+        toast.className = 'toast toast-top toast-center z-50';
+        toast.innerHTML = '<div class="alert alert-success"><span>API key copied to clipboard!</span></div>';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    });
+}
+</script>
+{% endblock %}

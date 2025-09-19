@@ -1,0 +1,105 @@
+<div class="border-t border-base-300 mt-8 pt-6">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <!-- Action buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+            <button class="btn btn-ghost btn-sm" onclick="toggleHelpful(this)">
+                <span class="material-symbols-outlined text-sm">thumb_up</span>
+                <span class="helpful-text">Helpful</span>
+                <div class="badge badge-sm ml-1 helpful-count">12</div>
+            </button>
+            <button class="btn btn-ghost btn-sm" onclick="toggleSaved(this)">
+                <span class="material-symbols-outlined text-sm bookmark-icon">bookmark</span>
+                <span class="saved-text">Save</span>
+            </button>
+            <div class="dropdown">
+                <label tabindex="0" class="btn btn-ghost btn-sm">
+                    <span class="material-symbols-outlined text-sm">share</span>
+                    Share
+                </label>
+                <ul tabindex="0" class="dropdown-content  menu p-2 shadow-xl bg-base-100 rounded-box w-52">
+                    <li><a onclick="shareArticle('copy')">
+                        <span class="material-symbols-outlined text-sm">link</span>
+                        Copy Link
+                    </a></li>
+                    <li><a onclick="shareArticle('email')">
+                        <span class="material-symbols-outlined text-sm">email</span>
+                        Email
+                    </a></li>
+                    <li><a onclick="shareArticle('twitter')">
+                        <span class="material-symbols-outlined text-sm">share</span>
+                        Twitter
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Report issue -->
+        <div>
+            <a href="#" class="link link-primary text-sm font-medium">
+                <span class="material-symbols-outlined text-sm mr-1">flag</span>
+                Report an issue
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleHelpful(btn) {
+    const icon = btn.querySelector('.material-symbols-outlined');
+    const text = btn.querySelector('.helpful-text');
+    const count = btn.querySelector('.helpful-count');
+    
+    if (btn.classList.contains('btn-primary')) {
+        btn.classList.remove('btn-primary');
+        btn.classList.add('btn-ghost');
+        text.textContent = 'Helpful';
+        count.textContent = parseInt(count.textContent) - 1;
+    } else {
+        btn.classList.remove('btn-ghost');
+        btn.classList.add('btn-primary');
+        text.textContent = 'Thanks!';
+        count.textContent = parseInt(count.textContent) + 1;
+    }
+}
+
+function toggleSaved(btn) {
+    const icon = btn.querySelector('.bookmark-icon');
+    const text = btn.querySelector('.saved-text');
+    
+    if (btn.classList.contains('btn-primary')) {
+        btn.classList.remove('btn-primary');
+        btn.classList.add('btn-ghost');
+        icon.style.fontVariationSettings = '"FILL" 0';
+        text.textContent = 'Save';
+    } else {
+        btn.classList.remove('btn-ghost');
+        btn.classList.add('btn-primary');
+        icon.style.fontVariationSettings = '"FILL" 1';
+        text.textContent = 'Saved';
+    }
+}
+
+function shareArticle(method) {
+    const url = window.location.href;
+    const title = document.title;
+    
+    switch(method) {
+        case 'copy':
+            navigator.clipboard.writeText(url).then(() => {
+                // Show toast notification
+                const toast = document.createElement('div');
+                toast.className = 'toast toast-top toast-center z-50';
+                toast.innerHTML = '<div class="alert alert-success"><span>Link copied to clipboard!</span></div>';
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 3000);
+            });
+            break;
+        case 'email':
+            window.location.href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`;
+            break;
+        case 'twitter':
+            window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, '_blank');
+            break;
+    }
+}
+</script>

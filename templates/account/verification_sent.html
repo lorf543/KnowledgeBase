@@ -1,0 +1,63 @@
+{% extends "auth_base.html" %}
+{% load allauth account %}
+
+{% block title %}Verify Your Email - KnowledgeBase{% endblock %}
+
+{% block content %}
+<div class="w-full max-w-md animate-fade-in">
+    <!-- Header -->
+    <div class="text-center mb-8">
+        <div class="avatar placeholder mb-4">
+            <div class="bg-info text-info-content rounded-full w-16 h-16">
+                <span class="material-symbols-outlined text-2xl">mark_email_unread</span>
+            </div>
+        </div>
+        <h1 class="text-3xl font-bold font-title text-base-content mb-2">Verify Your Email</h1>
+        <p class="text-base-content/60">We've sent a verification link to your email address</p>
+    </div>
+
+    <!-- Verification Card -->
+    <div class="card bg-base-100 shadow-xl border border-base-200 animate-slide-up">
+        <div class="card-body text-center">
+            <!-- Instructions -->
+            <div class="alert alert-info text-left mb-6">
+                <span class="material-symbols-outlined">mail</span>
+                <div class="text-sm">
+                    <div class="font-semibold mb-1">To complete your registration:</div>
+                    <ol class="list-decimal list-inside space-y-1">
+                        <li>Check your email inbox</li>
+                        <li>Look for an email from KnowledgeBase</li>
+                        <li>Click the verification link</li>
+                        <li>Return here to sign in</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- Actions -->
+            <div class="space-y-3">
+                <button class="btn btn-primary btn-block" onclick="resendVerification()">
+                    <span class="material-symbols-outlined mr-2">refresh</span>
+                    Resend Verification Email
+                </button>
+                
+                <a href="{% url 'account_login' %}" class="btn btn-outline btn-block">
+                    <span class="material-symbols-outlined mr-2">login</span>
+                    I've Verified - Sign In
+                </a>
+            </div>
+            
+            <!-- Help -->
+            <div class="text-sm text-base-content/60 mt-4">
+                <p>Didn't receive the email? Check your spam folder or contact support.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function resendVerification() {
+    // Implement resend verification logic
+    showToast('Verification email sent again!', 'success');
+}
+</script>
+{% endblock %}

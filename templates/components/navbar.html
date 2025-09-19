@@ -1,0 +1,139 @@
+<header class="navbar bg-base-100 shadow-sm border-b border-base-300 px-4">
+        <!-- Logo y botón de menú móvil -->
+        <div class="navbar-start">
+            <!-- Botón de menú para móvil (se oculta en desktop) -->
+            <label for="main-drawer" class="btn btn-ghost btn-circle drawer-button lg:hidden">
+                <span class="material-symbols-outlined">menu</span>
+            </label>
+            
+            <!-- Logo (visible en desktop) -->
+            <a href="#" class="btn btn-ghost normal-case text-xl hidden lg:flex">
+                <span class="material-symbols-outlined text-primary mr-2">menu_book</span>
+                KnowledgeBase
+            </a>
+        </div>
+        
+        <!-- Barra de búsqueda central (oculta en móvil) -->
+        <div class="navbar-center hidden md:flex">
+            <div class="relative w-full max-w-md">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+                    <span class="material-symbols-outlined">search</span>
+                </span>
+                <input
+                    type="text"
+                    placeholder="Search knowledge base..."
+                    class="w-full py-2 pl-10 pr-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                />
+            </div>
+        </div>
+        
+        <!-- Acciones del lado derecho -->
+        <div class="navbar-end">
+            <!-- Botón de búsqueda para móvil -->
+            <button class="btn btn-ghost btn-circle lg:hidden" onclick="openMobileSearch()">
+                <span class="material-symbols-outlined">search</span>
+            </button>
+            
+            <!-- Dropdown de notificaciones -->
+            <div class="dropdown dropdown-end">
+                <label tabindex="0" class="btn btn-ghost btn-circle">
+                    <div class="indicator">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="badge badge-error badge-xs indicator-item"></span>
+                    </div>
+                </label>
+                <div tabindex="0" class="dropdown-content z-[1] card card-compact w-80 p-2 shadow-xl bg-base-100">
+                    <div class="card-body">
+                        <h3 class="card-title text-base">Notifications</h3>
+                        <div class="divider my-2"></div>
+                        <div class="space-y-2">
+                            <div class="alert alert-info">
+                                <span class="material-symbols-outlined text-lg">info</span>
+                                <div>
+                                    <div class="font-semibold">API Update</div>
+                                    <div class="text-sm opacity-70">New authentication method available</div>
+                                </div>
+                            </div>
+                            <div class="alert alert-success">
+                                <span class="material-symbols-outlined text-lg">check_circle</span>
+                                <div>
+                                    <div class="font-semibold">Documentation Updated</div>
+                                    <div class="text-sm opacity-70">FAQ section has been refreshed</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-actions justify-end mt-4">
+                            <button class="btn btn-sm btn-primary">View All</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dropdown de usuario -->
+            <div class="dropdown dropdown-end ml-2">
+                <label tabindex="0" class="btn btn-ghost btn-circle avatar">
+                    <div class="w-8 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
+                        <img src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3MzkyNDZ8MHwxfHNlYXJjaHwxfHxwcm9maWxlfGVufDB8fHx8MTc1NzYxMTU0M3ww&ixlib=rb-4.1.0&q=80&w=1080" alt="User avatar" />
+                    </div>
+                </label>
+                <ul tabindex="0" class="dropdown-content z-[1] menu p-2 shadow-xl bg-base-100 rounded-box w-52">
+                    <li class="menu-title">
+                        <span>Account</span>
+                    </li>
+                    <li><a href="#"><span class="material-symbols-outlined">person</span>Profile</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">settings</span>Settings</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">help</span>Help</a></li>
+                    <div class="divider my-1"></div>
+                    <li><a href="{% url 'account_login' %}" class="text-error"><span class="material-symbols-outlined">logout</span>Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Modal de búsqueda móvil -->
+    <input type="checkbox" id="mobile-search-modal" class="modal-toggle" />
+    <div class="modal">
+        <div class="modal-box">
+            <h3 class="font-bold text-lg mb-4">Search Knowledge Base</h3>
+            <div class="form-control">
+                <div class="input-group">
+                    <span class="bg-base-200 px-3 flex items-center">
+                        <span class="material-symbols-outlined">search</span>
+                    </span>
+                    <input 
+                        type="text" 
+                        placeholder="Search knowledge base..." 
+                        class="input input-bordered w-full" 
+                        autofocus
+                    />
+                </div>
+            </div>
+            <div class="modal-action">
+                <label for="mobile-search-modal" class="btn btn-ghost">Cancel</label>
+                <button class="btn btn-primary">Search</button>
+            </div>
+        </div>
+        <label class="modal-backdrop" for="mobile-search-modal"></label>
+    </div>
+
+    <!-- Drawer para menú móvil -->
+    <div class="drawer">
+        <input id="main-drawer" type="checkbox" class="drawer-toggle" />
+
+        <div class="drawer-side">
+            <label for="main-drawer" class="drawer-overlay"></label>
+            <ul class="menu p-4 w-80 h-full bg-base-100 text-base-content">
+                <!-- Sidebar content here -->
+                <li class="menu-title">
+                    <span>KnowledgeBase</span>
+                </li>
+                <li><a><span class="material-symbols-outlined">home</span> Home</a></li>
+                <li><a><span class="material-symbols-outlined">description</span> Documentation</a></li>
+                <li><a><span class="material-symbols-outlined">help</span> FAQ</a></li>
+                <li><a><span class="material-symbols-outlined">code</span> API</a></li>
+                <li><a><span class="material-symbols-outlined">settings</span> Settings</a></li>
+                <li><a><span class="material-symbols-outlined">download</span> Downloads</a></li>
+            </ul>
+        </div>
+    </div>
+

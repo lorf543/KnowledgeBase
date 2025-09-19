@@ -1,0 +1,167 @@
+{% extends "auth_base.html" %}
+{% load allauth account socialaccount %}
+
+{% block title %}Log In - KnowledgeBase{% endblock %}
+
+
+
+{% block content %}
+<div class="w-full max-w-md animate-fade-in">
+    <!-- Header -->
+    <div class="text-center mb-8">
+        <div class="avatar placeholder mb-4">
+            <div class="bg-primary text-primary-content rounded-full w-16 h-16">
+                <span class="material-symbols-outlined text-2xl">person</span>
+            </div>
+        </div>
+        <h1 class="text-3xl font-bold font-title text-base-content mb-2">Welcome Back</h1>
+        <p class="text-base-content/60">Sign in to your KnowledgeBase account</p>
+    </div>
+
+    <!-- Login Form -->
+    <div class="card bg-base-100 shadow-xl border border-base-200 animate-slide-up">
+        <div class="card-body">
+            <!-- Email/Password Form -->
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                
+                <!-- Display form errors -->
+                {% if form.non_field_errors %}
+                    <div class="alert alert-error">
+                        <span class="material-symbols-outlined">error</span>
+                        <div>
+                            {% for error in form.non_field_errors %}
+                                <div>{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- Email Field -->
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text font-semibold">{{ form.login.label }}</span>
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="email" 
+                            name="{{ form.login.name }}" 
+                            placeholder="Enter your email" 
+                            class="input input-bordered w-full pr-10 {% if form.login.errors %}input-error{% endif %}"
+                            value="{{ form.login.value|default:'' }}"
+                            required
+                        />
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-3">
+                            <span class="material-symbols-outlined text-base-content/40">email</span>
+                        </span>
+                    </div>
+                    {% if form.login.errors %}
+                        <label class="label">
+                            <span class="label-text-alt text-error">{{ form.login.errors.0 }}</span>
+                        </label>
+                    {% endif %}
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text font-semibold">{{ form.password.label }}</span>
+                        <a href="{% url 'account_reset_password' %}" class="label-text-alt link link-hover link-primary">
+                            Forgot password?
+                        </a>
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            name="{{ form.password.name }}" 
+                            placeholder="Enter your password" 
+                            class="input input-bordered w-full pr-10 {% if form.password.errors %}input-error{% endif %}"
+                            id="password-input"
+                            required
+                        />
+                        <button 
+                            type="button" 
+                            class="absolute inset-y-0 right-0 flex items-center pr-3 hover:text-primary"
+                            onclick="togglePassword('password-input', 'password-toggle')"
+                            id="password-toggle"
+                        >
+                            <span class="material-symbols-outlined">visibility</span>
+                        </button>
+                    </div>
+                    {% if form.password.errors %}
+                        <label class="label">
+                            <span class="label-text-alt text-error">{{ form.password.errors.0 }}</span>
+                        </label>
+                    {% endif %}
+                </div>
+
+                <!-- Remember Me -->
+                <div class="form-control">
+                    <label class="label cursor-pointer justify-start">
+                        <input 
+                            type="checkbox" 
+                            name="{{ form.remember.name }}" 
+                            class="checkbox checkbox-primary checkbox-sm"
+                            {% if form.remember.value %}checked{% endif %}
+                        />
+                        <span class="label-text ml-2">{{ form.remember.label }}</span>
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-control mt-6">
+                    <button 
+                        type="submit" 
+                        class="btn btn-primary w-full"
+                        id="login-btn"
+                    >
+                        <span class="material-symbols-outlined mr-2">login</span>
+                        Sign In
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sign Up Link -->
+    <div class="text-center mt-6">
+        <p class="text-base-content/60">
+            Don't have an account? 
+            <a href="{% url 'account_signup' %}" class="link link-primary font-semibold">Sign up for free</a>
+        </p>
+    </div>
+    
+    <!-- Email verification notice -->
+    {% if not user.is_authenticated and 'account_email' in request.session %}
+    <div class="alert alert-info mt-6">
+        <span class="material-symbols-outlined">info</span>
+        <div class="text-sm">
+            <strong>Email verification required</strong><br>
+            Please check your email and click the confirmation link to activate your account.
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    const loginBtn = document.getElementById('login-btn');
+    
+    // Enhanced form submission
+    form.addEventListener('submit', function(e) {
+        const originalText = loginBtn.innerHTML;
+        loginBtn.innerHTML = '<span class="loading loading-spinner loading-sm mr-2"></span>Signing In...';
+        loginBtn.disabled = true;
+        
+        // Re-enable button after timeout (in case of errors)
+        setTimeout(() => {
+            loginBtn.innerHTML = originalText;
+            loginBtn.disabled = false;
+        }, 5000);
+    });
+});
+</script>
+{% endblock %}

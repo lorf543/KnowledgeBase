@@ -1,0 +1,82 @@
+<div class="card bg-base-100 shadow-sm border border-base-300 mt-6">
+    <div class="card-body">
+        <h2 class="card-title text-lg mb-4">Related Articles</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {% for article in related_articles|default:""|slice:":3" %}
+            <div class="card card-compact bg-base-100 border border-base-200 hover:shadow-md transition-shadow">
+                <div class="card-body">
+                    <h3 class="card-title text-base">
+                        <span class="material-symbols-outlined text-primary mr-2">article</span>
+                        {{ article.title|default:"API Rate Limiting" }}
+                    </h3>
+                    <p class="text-sm text-base-content/70">
+                        {{ article.description|default:"Learn about request limits and how to handle them properly." }}
+                    </p>
+                    <div class="card-actions justify-end mt-2">
+                        <a href="{{ article.url|default:'#' }}" class="btn btn-ghost btn-sm">
+                            Read more
+                            <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <!-- Default articles when no data is available -->
+            <div class="card card-compact bg-base-100 border border-base-200 hover:shadow-md transition-shadow">
+                <div class="card-body">
+                    <h3 class="card-title text-base">
+                        <span class="material-symbols-outlined text-primary mr-2">speed</span>
+                        API Rate Limiting
+                    </h3>
+                    <p class="text-sm text-base-content/70">
+                        Learn about request limits and how to handle them properly.
+                    </p>
+                    <div class="card-actions justify-end mt-2">
+                        <a href="#" class="btn btn-ghost btn-sm">
+                            Read more
+                            <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card card-compact bg-base-100 border border-base-200 hover:shadow-md transition-shadow">
+                <div class="card-body">
+                    <h3 class="card-title text-base">
+                        <span class="material-symbols-outlined text-primary mr-2">webhook</span>
+                        Webhook Setup
+                    </h3>
+                    <p class="text-sm text-base-content/70">
+                        Configure webhooks to receive real-time notifications.
+                    </p>
+                    <div class="card-actions justify-end mt-2">
+                        <a href="#" class="btn btn-ghost btn-sm">
+                            Read more
+                            <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card card-compact bg-base-100 border border-base-200 hover:shadow-md transition-shadow">
+                <div class="card-body">
+                    <h3 class="card-title text-base">
+                        <span class="material-symbols-outlined text-primary mr-2">error</span>
+                        Error Handling
+                    </h3>
+                    <p class="text-sm text-base-content/70">
+                        How to interpret and respond to API error codes.
+                    </p>
+                    <div class="card-actions justify-end mt-2">
+                        <a href="#" class="btn btn-ghost btn-sm">
+                            Read more
+                            <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

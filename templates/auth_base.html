@@ -1,0 +1,252 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}KnowledgeBase{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    
+    <!-- Tailwind CSS with DaisyUI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Open Sans', 'system-ui', 'sans-serif'],
+                        'title': ['Lato', 'system-ui', 'sans-serif']
+                    },
+                    colors: {
+                        primary: {
+                            50: "#f3f1ff",
+                            100: "#e9e5ff",
+                            200: "#d5cfff",
+                            300: "#b7a9ff",
+                            400: "#9478ff",
+                            500: "#7341ff",
+                            600: "#631bff",
+                            700: "#611bf8",
+                            800: "#4607d0",
+                            900: "#3c08aa",
+                            950: "#220174"
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.2/dist/full.min.css" rel="stylesheet">
+    
+    {% tailwind_css %}
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="font-sans antialiased bg-gradient-to-br from-primary/5 via-base-100 to-primary/10 min-h-screen">
+    <!-- Background decoration -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/5 rounded-full blur-2xl animate-float" style="animation-delay: 4s;"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar bg-base-100/80 backdrop-blur-md border-b border-base-200 relative z-10">
+        <div class="navbar-start">
+            <a href="" class="btn btn-ghost text-xl font-bold font-title text-primary">
+                <span class="material-symbols-outlined mr-2">school</span>
+                KnowledgeBase
+            </a>
+        </div>
+        
+
+        
+        <div class="navbar-end">
+            {% block navbar_actions %}
+            <div class="hidden sm:flex items-center space-x-2">
+                <a href="" class="btn btn-ghost btn-sm">Log In</a>
+                <a href="" class="btn btn-primary btn-sm">Get Started</a>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div class="dropdown dropdown-end sm:hidden">
+                <label tabindex="0" class="btn btn-ghost btn-circle">
+                    <span class="material-symbols-outlined">menu</span>
+                </label>
+                <ul tabindex="0" class="dropdown-content z-[1] menu p-2 shadow-xl bg-base-100 rounded-box w-52">
+                    <li><a href="">Home</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API</a></li>
+                    <li><a href="#">Support</a></li>
+                    <div class="divider my-1"></div>
+                    <li><a href="">Log In</a></li>
+                    <li><a href="" class="text-primary font-semibold">Get Started</a></li>
+                </ul>
+            </div>
+            {% endblock navbar_actions %}
+        </div>
+    </nav>
+    
+    <!-- Main content -->
+    <main class="relative z-10 flex-1 flex items-center justify-center p-4 min-h-[calc(100vh-4rem)]">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer footer-center p-4 bg-base-100/50 backdrop-blur-sm text-base-content/60 border-t border-base-200 relative z-10">
+        <aside>
+            <p>&copy; 2023 KnowledgeBase Inc. All rights reserved. 
+                <a href="#" class="link link-hover">Privacy</a> • 
+                <a href="#" class="link link-hover">Terms</a> • 
+                <a href="#" class="link link-hover">Support</a>
+            </p>
+        </aside>
+    </footer>
+    
+    <!-- Toast container -->
+    <div id="toast-container" class="toast toast-top toast-center z-50"></div>
+    
+    <script>
+        // Form validation helpers
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `alert alert-${type} mb-2 animate-slide-up`;
+            toast.innerHTML = `
+                <span class="material-symbols-outlined">${type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info'}</span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+        
+        // Password visibility toggle
+        function togglePassword(inputId, buttonId) {
+            const input = document.getElementById(inputId);
+            const button = document.getElementById(buttonId);
+            const icon = button.querySelector('.material-symbols-outlined');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        }
+        
+        // Form submission with loading state
+        function handleFormSubmit(form, submitButton) {
+            const originalText = submitButton.innerHTML;
+            submitButton.innerHTML = '<span class="loading loading-spinner loading-sm"></span> Processing...';
+            submitButton.disabled = true;
+            
+            // Simulate API call - replace with actual form submission
+            setTimeout(() => {
+                submitButton.innerHTML = originalText;
+                submitButton.disabled = false;
+            }, 2000);
+        }
+        
+        // Input validation visual feedback
+        function validateInput(input, isValid, message = '') {
+            const parent = input.parentElement;
+            const errorElement = parent.querySelector('.error-message');
+            
+            if (isValid) {
+                input.classList.remove('input-error');
+                input.classList.add('input-success');
+                if (errorElement) errorElement.remove();
+            } else {
+                input.classList.remove('input-success');
+                input.classList.add('input-error');
+                if (!errorElement && message) {
+                    const error = document.createElement('label');
+                    error.className = 'label error-message';
+                    error.innerHTML = `<span class="label-text-alt text-error">${message}</span>`;
+                    parent.appendChild(error);
+                }
+            }
+        }
+        
+        // Real-time validation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Email validation
+            const emailInputs = document.querySelectorAll('input[type="email"]');
+            emailInputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    const isValid = emailRegex.test(this.value);
+                    validateInput(this, isValid, 'Please enter a valid email address');
+                });
+            });
+            
+            // Password strength validation
+            const passwordInputs = document.querySelectorAll('input[type="password"]');
+            passwordInputs.forEach(input => {
+                if (input.name === 'password1' || input.name === 'password') {
+                    input.addEventListener('input', function() {
+                        const strength = checkPasswordStrength(this.value);
+                        updatePasswordStrength(this, strength);
+                    });
+                }
+            });
+        });
+        
+        function checkPasswordStrength(password) {
+            let score = 0;
+            if (password.length >= 8) score++;
+            if (/[A-Z]/.test(password)) score++;
+            if (/[a-z]/.test(password)) score++;
+            if (/[0-9]/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+            
+            if (score < 2) return { level: 'weak', color: 'error' };
+            if (score < 4) return { level: 'medium', color: 'warning' };
+            return { level: 'strong', color: 'success' };
+        }
+        
+        function updatePasswordStrength(input, strength) {
+            const parent = input.parentElement;
+            let strengthIndicator = parent.querySelector('.password-strength');
+            
+            if (!strengthIndicator) {
+                strengthIndicator = document.createElement('div');
+                strengthIndicator.className = 'password-strength mt-1';
+                parent.appendChild(strengthIndicator);
+            }
+            
+            strengthIndicator.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <progress class="progress progress-${strength.color} w-20" value="${strength.level === 'weak' ? 33 : strength.level === 'medium' ? 66 : 100}" max="100"></progress>
+                    <span class="text-xs text-${strength.color} capitalize">${strength.level}</span>
+                </div>
+            `;
+        }
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

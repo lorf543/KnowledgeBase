@@ -1,0 +1,16 @@
+<nav class="breadcrumbs text-sm mb-6" aria-label="Breadcrumb">
+    <ul>
+        <li>
+            <a href="" class="link link-hover">
+                <span class="material-symbols-outlined text-sm mr-1">home</span>
+                Home
+            </a>
+        </li>
+        {% block breadcrumb_items %}
+        <li>
+            <a href="#" class="link link-hover">API Documentation</a>
+        </li>
+        <li class="text-base-content">Authentication</li>
+        {% endblock breadcrumb_items %}
+    </ul>
+</nav>as

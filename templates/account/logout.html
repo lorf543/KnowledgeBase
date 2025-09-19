@@ -1,0 +1,256 @@
+{% extends "auth_base.html" %}
+{% load allauth account %}
+
+{% block title %}Logout - KnowledgeBase{% endblock %}
+
+{% block navbar_actions %}
+<div class="hidden sm:flex items-center space-x-2">
+    <a href="{% url 'account_login' %}" class="btn btn-ghost btn-sm">Log In Again</a>
+    <a href="{% url 'account_signup' %}" class="btn btn-primary btn-sm">Sign Up</a>
+</div>
+
+<div class="dropdown dropdown-end sm:hidden">
+    <label tabindex="0" class="btn btn-ghost btn-circle">
+        <span class="material-symbols-outlined">menu</span>
+    </label>
+    <ul tabindex="0" class="dropdown-content z-[1] menu p-2 shadow-xl bg-base-100 rounded-box w-52">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">API</a></li>
+        <li><a href="#">Support</a></li>
+        <div class="divider my-1"></div>
+        <li><a href="{% url 'account_login' %}">Log In Again</a></li>
+        <li><a href="{% url 'account_signup' %}" class="text-primary font-semibold">Sign Up</a></li>
+    </ul>
+</div>
+{% endblock navbar_actions %}
+
+{% block content %}
+<div class="w-full max-w-md animate-fade-in">
+    {% if user.is_authenticated %}
+    <!-- Confirm Logout -->
+    <div class="text-center mb-8">
+        <div class="avatar placeholder mb-4">
+            <div class="bg-warning text-warning-content rounded-full w-16 h-16">
+                <span class="material-symbols-outlined text-2xl">logout</span>
+            </div>
+        </div>
+        <h1 class="text-3xl font-bold font-title text-base-content mb-2">Sign Out</h1>
+        <p class="text-base-content/60">Are you sure you want to sign out?</p>
+    </div>
+
+    <!-- Logout Confirmation Form -->
+    <div class="card bg-base-100 shadow-xl border border-base-200 animate-slide-up">
+        <div class="card-body text-center">
+            <!-- User Info -->
+            <div class="flex items-center justify-center mb-6">
+                <div class="avatar placeholder mr-3">
+                    <div class="bg-primary text-primary-content rounded-full w-12 h-12">
+                        <span class="text-lg">{{ user.first_name.0|default:user.email.0|upper }}</span>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <div class="font-semibold">{{ user.get_full_name|default:user.email }}</div>
+                    <div class="text-sm text-base-content/60">{{ user.email }}</div>
+                </div>
+            </div>
+
+            <!-- Session Info -->
+            <div class="stats stats-vertical shadow mb-6">
+                <div class="stat py-3">
+                    <div class="stat-figure text-primary">
+                        <span class="material-symbols-outlined text-lg">schedule</span>
+                    </div>
+                    <div class="stat-title text-xs">Session Active</div>
+                    <div class="stat-value text-sm" id="session-duration">Loading...</div>
+                </div>
+            </div>
+
+            <!-- Logout Form -->
+            <form method="post">
+                {% csrf_token %}
+                <div class="space-y-3">
+                    <button type="submit" class="btn btn-error btn-block">
+                        <span class="material-symbols-outlined mr-2">logout</span>
+                        Sign Out
+                    </button>
+                    
+                    <a href="{% url 'home' %}" class="btn btn-ghost btn-block">
+                        <span class="material-symbols-outlined mr-2">arrow_back</span>
+                        Stay Signed In
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    {% else %}
+    <!-- Already Logged Out -->
+    <div class="text-center mb-8">
+        <div class="avatar placeholder mb-4">
+            <div class="bg-success text-success-content rounded-full w-16 h-16 animate-pulse">
+                <span class="material-symbols-outlined text-2xl">check_circle</span>
+            </div>
+        </div>
+        <h1 class="text-3xl font-bold font-title text-base-content mb-2">You're Signed Out</h1>
+        <p class="text-base-content/60">Thanks for using KnowledgeBase. Come back soon!</p>
+    </div>
+
+    <!-- Actions Card -->
+    <div class="card bg-base-100 shadow-xl border border-base-200 animate-slide-up">
+        <div class="card-body text-center">
+            <!-- Quick Actions -->
+            <div class="space-y-3">
+                <a href="{% url 'account_login' %}" class="btn btn-primary btn-block">
+                    <span class="material-symbols-outlined mr-2">login</span>
+                    Sign In Again
+                </a>
+                
+                <a href="{% url 'home' %}" class="btn btn-outline btn-block">
+                    <span class="material-symbols-outlined mr-2">home</span>
+                    Go to Homepage
+                </a>
+                
+                <div class="divider">or</div>
+                
+                <a href="{% url 'account_signup' %}" class="btn btn-ghost btn-block">
+                    <span class="material-symbols-outlined mr-2">person_add</span>
+                    Create New Account
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Section -->
+    <div class="card bg-base-100 shadow-sm border border-base-200 mt-6 animate-slide-up" style="animation-delay: 0.2s;">
+        <div class="card-body">
+            <h3 class="card-title text-base">How was your experience?</h3>
+            <p class="text-sm text-base-content/70 mb-4">Your feedback helps us improve KnowledgeBase</p>
+            
+            <div class="rating rating-md mb-4" id="feedback-rating">
+                <input type="radio" name="rating-2" class="mask mask-star-2 bg-orange-400" value="1" />
+                <input type="radio" name="rating-2" class="mask mask-star-2 bg-orange-400" value="2" />
+                <input type="radio" name="rating-2" class="mask mask-star-2 bg-orange-400" value="3" />
+                <input type="radio" name="rating-2" class="mask mask-star-2 bg-orange-400" value="4" />
+                <input type="radio" name="rating-2" class="mask mask-star-2 bg-orange-400" value="5" />
+            </div>
+            
+            <button class="btn btn-sm btn-ghost" onclick="submitFeedback()">
+                <span class="material-symbols-outlined mr-1 text-sm">send</span>
+                Submit Feedback
+            </button>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Security Notice -->
+    <div class="alert alert-info mt-6 animate-slide-up" style="animation-delay: 0.4s;">
+        <span class="material-symbols-outlined">security</span>
+        <div class="text-sm">
+            <div class="font-semibold">Security Notice</div>
+            <div>{% if user.is_authenticated %}Signing out will clear all session data.{% else %}For your security, we've cleared all session data. Always sign out from shared devices.{% endif %}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Calculate and display session duration
+    {% if user.is_authenticated %}
+    const sessionStart = localStorage.getItem('session_start') || Date.now();
+    const updateDuration = () => {
+        const duration = Date.now() - parseInt(sessionStart);
+        const hours = Math.floor(duration / (1000 * 60 * 60));
+        const minutes = Math.floor((duration % (1000 * 60 * 60)) / (1000 * 60));
+        
+        const durationElement = document.getElementById('session-duration');
+        if (durationElement) {
+            durationElement.textContent = hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
+        }
+    };
+    
+    updateDuration();
+    setInterval(updateDuration, 60000); // Update every minute
+    {% else %}
+    // Clear session data if logged out
+    localStorage.removeItem('session_start');
+    localStorage.removeItem('user_data');
+    
+    // Feedback functionality
+    const ratingInputs = document.querySelectorAll('#feedback-rating input');
+    ratingInputs.forEach(input => {
+        input.addEventListener('change', function() {
+            const rating = this.value;
+            showToast(`Thanks for rating us ${rating} stars!`, 'success');
+            
+            // Animate the rating
+            this.parentElement.style.animation = 'pulse 0.5s ease-in-out';
+        });
+    });
+    
+    // Auto-redirect after 30 seconds of inactivity
+    let redirectTimer = setTimeout(() => {
+        showToast('Redirecting to homepage...', 'info');
+        setTimeout(() => {
+            window.location.href = "{% url 'home' %}";
+        }, 2000);
+    }, 30000);
+    
+    // Clear timer on user interaction
+    document.addEventListener('click', () => {
+        clearTimeout(redirectTimer);
+    });
+    
+    // Prevent back button to logged-in pages
+    history.pushState(null, null, location.href);
+    window.addEventListener('popstate', function() {
+        history.pushState(null, null, location.href);
+        showToast('Please use the navigation buttons', 'warning');
+    });
+    {% endif %}
+});
+
+function submitFeedback() {
+    const selectedRating = document.querySelector('#feedback-rating input:checked');
+    if (!selectedRating) {
+        showToast('Please select a rating first', 'warning');
+        return;
+    }
+    
+    const rating = selectedRating.value;
+    
+    // Simulate feedback submission
+    showToast('Thank you for your feedback!', 'success');
+    
+    // Hide feedback section after submission
+    setTimeout(() => {
+        const feedbackCard = document.querySelector('.card:has(#feedback-rating)');
+        if (feedbackCard) {
+            feedbackCard.style.opacity = '0.5';
+            feedbackCard.style.pointerEvents = 'none';
+            
+            const submitBtn = document.querySelector('button[onclick="submitFeedback()"]');
+            submitBtn.innerHTML = '<span class="material-symbols-outlined mr-1 text-sm">check</span>Submitted';
+            submitBtn.classList.add('btn-success');
+            submitBtn.disabled = true;
+        }
+    }, 1000);
+}
+
+// Enhanced logout form submission
+{% if user.is_authenticated %}
+document.querySelector('form').addEventListener('submit', function(e) {
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    
+    submitBtn.innerHTML = '<span class="loading loading-spinner loading-sm mr-2"></span>Signing Out...';
+    submitBtn.disabled = true;
+    
+    // Store session end time
+    localStorage.setItem('session_end', Date.now());
+});
+{% endif %}
+</script>
+{% endblock %}

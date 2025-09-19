@@ -1,0 +1,90 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}KnowledgeBase{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    
+    <!-- Tailwind CSS with DaisyUI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Open Sans', 'system-ui', 'sans-serif'],
+                        'title': ['Lato', 'system-ui', 'sans-serif']
+                    },
+                    colors: {
+                        primary: {
+                            50: "#f3f1ff",
+                            100: "#e9e5ff",
+                            200: "#d5cfff",
+                            300: "#b7a9ff",
+                            400: "#9478ff",
+                            500: "#7341ff",
+                            600: "#631bff",
+                            700: "#611bf8",
+                            800: "#4607d0",
+                            900: "#3c08aa",
+                            950: "#220174"
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.2/dist/full.min.css" rel="stylesheet">
+    
+    {% tailwind_css %}
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="font-sans antialiased bg-base-100">
+    <div class="drawer lg:drawer-open">
+        <!-- Mobile menu toggle -->
+        <input id="drawer-toggle" type="checkbox" class="drawer-toggle" />
+        
+        <!-- Main content -->
+        <div class="drawer-content flex flex-col">
+            {% include 'components/navbar.html' %}
+            
+            <main class="flex-1 overflow-auto bg-base-200 p-4 lg:p-6">
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+        
+        <!-- Sidebar -->
+        {% include 'components/sidebar.html' %}
+    </div>
+    
+    <script>
+        // Mobile menu toggle functionality
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('drawer-toggle');
+            drawer.checked = !drawer.checked;
+        }
+        
+        // Close mobile menu when clicking on a link
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarLinks = document.querySelectorAll('.drawer-side a');
+            const drawer = document.getElementById('drawer-toggle');
+            
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth < 1024) {
+                        drawer.checked = false;
+                    }
+                });
+            });
+        });
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

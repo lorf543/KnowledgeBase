@@ -1,0 +1,82 @@
+{% extends "auth_base.html" %}
+{% load allauth account %}
+
+{% block title %}Confirm Email - KnowledgeBase{% endblock %}
+
+{% block content %}
+<div class="w-full max-w-md animate-fade-in">
+    {% if confirmation %}
+    <!-- Confirm Email Header -->
+    <div class="text-center mb-8">
+        <div class="avatar placeholder mb-4">
+            <div class="bg-warning text-warning-content rounded-full w-16 h-16">
+                <span class="material-symbols-outlined text-2xl">mark_email_read</span>
+            </div>
+        </div>
+        <h1 class="text-3xl font-bold font-title text-base-content mb-2">Confirm Email</h1>
+        <p class="text-base-content/60">Please confirm that {{ confirmation.email_address.email }} is your email address</p>
+    </div>
+
+    <!-- Confirmation Form -->
+    <div class="card bg-base-100 shadow-xl border border-base-200 animate-slide-up">
+        <div class="card-body text-center">
+            <form method="post">
+                {% csrf_token %}
+                <div class="space-y-4">
+                    <div class="alert alert-info text-left">
+                        <span class="material-symbols-outlined">info</span>
+                        <div class="text-sm">
+                            <div class="font-semibold">Confirming this email will:</div>
+                            <ul class="list-disc list-inside mt-1 space-y-1">
+                                <li>Activate your account</li>
+                                <li>Allow you to sign in</li>
+                                <li>Enable password reset</li>
+                                <li>Subscribe you to important updates</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success btn-block">
+                        <span class="material-symbols-outlined mr-2">check_circle</span>
+                        Confirm {{ confirmation.email_address.email }}
+                    </button>
+                    
+                    <a href="{% url 'account_email' %}" class="btn btn-ghost btn-block">
+                        <span class="material-symbols-outlined mr-2">cancel</span>
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    {% else %}
+    <!-- Invalid Confirmation -->
+    <div class="text-center mb-8">
+        <div class="avatar placeholder mb-4">
+            <div class="bg-error text-error-content rounded-full w-16 h-16">
+                <span class="material-symbols-outlined text-2xl">error</span>
+            </div>
+        </div>
+        <h1 class="text-3xl font-bold font-title text-base-content mb-2">Invalid Link</h1>
+        <p class="text-base-content/60">This email confirmation link is invalid or has expired</p>
+    </div>
+
+    <div class="card bg-base-100 shadow-xl border border-base-200">
+        <div class="card-body text-center">
+            <div class="space-y-3">
+                <a href="{% url 'account_email' %}" class="btn btn-primary btn-block">
+                    <span class="material-symbols-outlined mr-2">refresh</span>
+                    Request New Confirmation
+                </a>
+                
+                <a href="{% url 'account_login' %}" class="btn btn-outline btn-block">
+                    <span class="material-symbols-outlined mr-2">arrow_back</span>
+                    Back to Sign In
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

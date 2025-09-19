@@ -1,0 +1,103 @@
+<div class="card bg-primary/10 border-primary/20 mt-6">
+    <div class="card-body">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center gap-4">
+            <div class="flex-1">
+                <h2 class="card-title text-xl text-primary mb-2">
+                    <span class="material-symbols-outlined mr-2">help</span>
+                    Need more help?
+                </h2>
+                <p class="text-base-content/80">
+                    Our support team is available 24/7 to answer your questions and help you get the most out of our platform.
+                </p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+                <button class="btn btn-outline btn-primary" onclick="openSupportModal()">
+                    <span class="material-symbols-outlined">support_agent</span>
+                    Contact Support
+                </button>
+                <a href="#" class="btn btn-primary">
+                    <span class="material-symbols-outlined">groups</span>
+                    Join Community
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Support Modal -->
+<input type="checkbox" id="support-modal" class="modal-toggle" />
+<div class="modal">
+    <div class="modal-box max-w-md">
+        <h3 class="font-bold text-lg mb-4">Contact Support</h3>
+        
+        <div class="space-y-4">
+            <div class="form-control">
+                <label class="label">
+                    <span class="label-text">Subject</span>
+                </label>
+                <select class="select select-bordered w-full">
+                    <option>API Authentication Issue</option>
+                    <option>Rate Limiting Question</option>
+                    <option>Documentation Error</option>
+                    <option>Feature Request</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            
+            <div class="form-control">
+                <label class="label">
+                    <span class="label-text">Message</span>
+                </label>
+                <textarea 
+                    class="textarea textarea-bordered h-24" 
+                    placeholder="Describe your issue or question..."
+                ></textarea>
+            </div>
+            
+            <div class="form-control">
+                <label class="label">
+                    <span class="label-text">Priority</span>
+                </label>
+                <div class="flex gap-2">
+                    <label class="label cursor-pointer">
+                        <input type="radio" name="priority" class="radio radio-primary" value="low" />
+                        <span class="label-text ml-2">Low</span>
+                    </label>
+                    <label class="label cursor-pointer">
+                        <input type="radio" name="priority" class="radio radio-primary" value="medium" checked />
+                        <span class="label-text ml-2">Medium</span>
+                    </label>
+                    <label class="label cursor-pointer">
+                        <input type="radio" name="priority" class="radio radio-primary" value="high" />
+                        <span class="label-text ml-2">High</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal-action">
+            <label for="support-modal" class="btn btn-ghost">Cancel</label>
+            <button class="btn btn-primary" onclick="submitSupport()">Send Message</button>
+        </div>
+    </div>
+    <label class="modal-backdrop" for="support-modal"></label>
+</div>
+
+<script>
+function openSupportModal() {
+    document.getElementById('support-modal').checked = true;
+}
+
+function submitSupport() {
+    // Here you would implement the actual form submission
+    document.getElementById('support-modal').checked = false;
+    
+    // Show success toast
+    const toast = document.createElement('div');
+    toast.className = 'toast toast-top toast-center z-50';
+    toast.innerHTML = '<div class="alert alert-success"><span>Support request sent successfully!</span></div>';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+</script>

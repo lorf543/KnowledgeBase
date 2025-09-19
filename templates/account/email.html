@@ -1,0 +1,87 @@
+{% extends "auth_base.html" %}
+{% load allauth account %}
+
+{% block title %}Email Addresses - KnowledgeBase{% endblock %}
+
+{% block content %}
+<div class="w-full max-w-2xl mx-auto animate-fade-in">
+    <!-- Header -->
+    <div class="text-center mb-8">
+        <div class="avatar placeholder mb-4">
+            <div class="bg-primary text-primary-content rounded-full w-16 h-16">
+                <span class="material-symbols-outlined text-2xl">email</span>
+            </div>
+        </div>
+        <h1 class="text-3xl font-bold font-title text-base-content mb-2">Email Addresses</h1>
+        <p class="text-base-content/60">Manage your email addresses and verification status</p>
+    </div>
+
+    <!-- Current Email Addresses -->
+    <div class="card bg-base-100 shadow-xl border border-base-200 animate-slide-up">
+        <div class="card-body">
+            <h2 class="card-title mb-4">Your Email Addresses</h2>
+            
+            {% for emailaddress in user.emailaddress_set.all %}
+            <div class="flex items-center justify-between p-4 border border-base-200 rounded-lg mb-3">
+                <div class="flex items-center space-x-3">
+                    <span class="material-symbols-outlined text-lg text-base-content/60">
+                        {% if emailaddress.verified %}check_circle{% else %}pending{% endif %}
+                    </span>
+                    <div>
+                        <div class="font-semibold">{{ emailaddress.email }}</div>
+                        <div class="text-sm text-base-content/60">
+                            {% if emailaddress.primary %}Primary{% endif %}
+                            {% if emailaddress.verified %}• Verified{% else %}• Unverified{% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-2">
+                    {% if not emailaddress.verified %}
+                    <button class="btn btn-sm btn-outline" onclick="resendConfirmation('{{ emailaddress.email }}')">
+                        <span class="material-symbols-outlined text-sm">send</span>
+                    </button>
+                    {% endif %}
+                    
+                    {% if not emailaddress.primary %}
+                    <button class="btn btn-sm btn-ghost" onclick="setPrimary('{{ emailaddress.email }}')">
+                        <span class="material-symbols-outlined text-sm">star</span>
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+            
+            <!-- Add Email Form -->
+            <div class="divider">Add New Email</div>
+            
+            <form method="post" action="{% url 'account_email' %}">
+                {% csrf_token %}
+                <div class="form-control">
+                    <div class="input-group">
+                        <input 
+                            type="email" 
+                            name="email" 
+                            placeholder="Enter new email address" 
+                            class="input input-bordered flex-1"
+                            required
+                        />
+                        <button type="submit" name="action_add" class="btn btn-primary">
+                            <span class="material-symbols-outlined">add</span>
+                            Add
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Back to Dashboard -->
+    <div class="text-center mt-6">
+        <a href="{% url 'home' %}" class="btn btn-ghost">
+            <span class="material-symbols-outlined mr-2">arrow_back</span>
+            Back to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}
